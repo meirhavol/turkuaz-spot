@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turkuaz Spot Mobilya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --teal: #00c4a8;
+    --teal-dim: rgba(0,196,168,0.55);
+    --teal-faint: rgba(0,196,168,0.10);
+    --bg: #07100f;
+    --text: #edeae4;
+    --text-dim: rgba(220,215,205,0.45);
+  }
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    font-family: 'Jost', sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HEADER ── */
+  header {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding-bottom: 48px;
+  }
+
+  /* Arka plan gradient bloğu */
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 110% 90% at 50% 0%, rgba(0,180,155,0.22) 0%, transparent 65%),
+      linear-gradient(180deg, #0d2220 0%, #091816 60%, transparent 100%);
+    z-index: 0;
+  }
+
+  /* Alt çizgi */
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 8%; right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal-dim), transparent);
+    z-index: 2;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 52px 24px 0;
+    gap: 0;
+  }
+
+  .header-eyebrow {
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: var(--teal-dim);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  /* İsim bloğu */
+  .header-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .header-turkuaz {
+    font-family: 'Cinzel', serif;
+    font-size: 54px;
+    font-weight: 400;
+    letter-spacing: 8px;
+    color: var(--text);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .header-turkuaz .t {
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* spot — Playfair italic küçük */
+  .header-spot {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: rgba(220,215,205,0.5);
+    letter-spacing: 6px;
+    margin-top: 0px;
+    line-height: 1.2;
+  }
+
+  .header-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 220px;
+    margin: 16px 0 14px;
+  }
+  .hd-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal-dim));
+  }
+  .hd-line.r { background: linear-gradient(90deg, var(--teal-dim), transparent); }
+  .hd-dot {
+    width: 5px; height: 5px;
+    background: var(--teal);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(0,196,168,0.8);
+  }
+
+  .header-mobilya {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 10px;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+
+  /* ── SOSYAL BUTONLAR ── */
+  .links-section {
+    width: 100%;
+    max-width: 400px;
+    padding: 42px 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeUp 0.7s ease forwards 0.15s;
+    opacity: 0;
+  }
+
+  .section-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid rgba(0,196,168,0.18);
+    background: rgba(0,196,168,0.07);
+    text-decoration: none;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s, transform 0.2s;
+  }
+
+  .social-btn:active { transform: scale(0.98); }
+
+  .social-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,196,168,0.07), transparent);
+    transition: left 0.5s;
+  }
+  .social-btn:hover::after { left: 100%; }
+  .social-btn:hover {
+    border-color: rgba(0,196,168,0.45);
+    background: rgba(0,196,168,0.13);
+  }
+
+  .btn-icon {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .btn-icon.instagram {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  }
+  .btn-icon.facebook { background: #1877f2; }
+
+  .btn-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+  .btn-name {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+
+  .btn-handle {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: rgba(200,195,185,0.55);
+  }
+
+  .btn-arrow {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(0,196,168,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal-dim);
+    font-size: 16px;
+    transition: transform 0.3s, border-color 0.3s;
+    flex-shrink: 0;
+  }
+  .social-btn:hover .btn-arrow {
+    transform: translateX(3px);
+    border-color: rgba(0,196,168,0.6);
+  }
+
+  /* ── QR ── */
+  .qr-section {
+    width: 100%;
+    max-width: 400px;
+    padding: 42px 24px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: fadeUp 0.7s ease forwards 0.3s;
+    opacity: 0;
+  }
+
+  .qr-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .qr-frame {
+    position: relative;
+    padding: 18px;
+    background: #0d1f1d;
+    border: 1px solid rgba(0,196,168,0.2);
+  }
+  .qr-frame::before { content:''; position:absolute; top:-1px; left:-1px; width:22px; height:22px; border-top:2px solid var(--teal); border-left:2px solid var(--teal); }
+  .qr-frame::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:22px; height:22px; border-bottom:2px solid var(--teal); border-right:2px solid var(--teal); }
+  .qr-corner-tr { position:absolute; top:-1px; right:-1px; width:22px; height:22px; border-top:2px solid var(--teal); border-right:2px solid var(--teal); }
+  .qr-corner-bl { position:absolute; bottom:-1px; left:-1px; width:22px; height:22px; border-bottom:2px solid var(--teal); border-left:2px solid var(--teal); }
+
+  #qrcode canvas, #qrcode img { display:block; border-radius:3px; }
+
+  .qr-hint {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    color: rgba(150,145,135,0.4);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  footer {
+    padding: 0 24px 32px;
+    font-size: 9px;
+    font-weight: 200;
+    letter-spacing: 3px;
+    color: rgba(120,115,105,0.3);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* Arka dekor */
+  .bg-glow {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,196,168,0.05) 0%, transparent 70%);
+    top: -150px; left: 50%; transform: translateX(-50%);
+    pointer-events: none; z-index: 0;
+  }
+
+  header { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(22px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header>
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div class="header-eyebrow">✦ Resmi Sosyal Medya ✦</div>
+    <div class="header-name">
+      <div class="header-turkuaz"><span class="t">T</span>urkuaz</div>
+      <div class="header-spot">Spot</div>
+    </div>
+    <div class="header-divider">
+      <div class="hd-line"></div>
+      <div class="hd-dot"></div>
+      <div class="hd-line r"></div>
+    </div>
+    <div class="header-mobilya">Mobilya</div>
+  </div>
+</header>
+
+<div class="links-section">
+  <div class="section-title">Sosyal Medya</div>
+
+  <a class="social-btn" href="https://www.instagram.com/turkuazspotmobilya" target="_blank">
+    <div class="btn-icon instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </div>
+    <div class="btn-text">
+      <div class="btn-name">Instagram</div>
+      <div class="btn-handle">@turkuazspotmobilya</div>
+    </div>
+    <div class="btn-arrow">→</div>
+  </a>
+
+  <a class="social-btn" href="https://www.facebook.com/turkuazspotmobilya" target="_blank">
+    <div class="btn-icon facebook">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </div>
+    <div class="btn-text">
+      <div class="btn-name">Facebook</div>
+      <div class="btn-handle">Turkuaz Spot Mobilya</div>
+    </div>
+    <div class="btn-arrow">→</div>
+  </a>
+</div>
+
+<div class="qr-section">
+  <div class="qr-label">QR Kod ile Paylaş</div>
+  <div class="qr-frame">
+    <div class="qr-corner-tr"></div>
+    <div class="qr-corner-bl"></div>
+    <div id="qrcode"></div>
+  </div>
+  <div class="qr-hint">Bu sayfayı yazdırıp paylaşabilirsiniz</div>
+</div>
+
+<footer>Turkuaz Spot Mobilya · Tüm Hakları Saklıdır</footer>
+
+<script>
+  new QRCode(document.getElementById("qrcode"), {
+    text: window.location.href || "https://turkuazspotmobilya.com",
+    width: 200, height: 200,
+    colorDark: "#00c4a8",
+    colorLight: "#0d1f1d",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+</body>
+</html>
